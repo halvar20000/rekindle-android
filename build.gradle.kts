@@ -42,7 +42,8 @@ android {
         applicationId = "org.rekindle.phone" // Rekindle: eigenes Paket (nicht zusammen mit KDE Connect auf einem Handy nutzen, beide brauchen Port 1716)
         minSdk = 23 // https://apilevels.com/
         targetSdk = 37
-        versionCode = 1 // Rekindle: eigene Zählung für den Play Store
+        // Rekindle: eigene Zählung für den Play Store; der CI-Bau setzt die Laufnummer (muss bei jedem Upload steigen)
+        versionCode = System.getenv("REKINDLE_VERSION_CODE")?.toIntOrNull() ?: 1
         versionName = "0.1.0" // Basis: KDE Connect 1.37.6
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
     }
@@ -74,6 +75,17 @@ android {
         }
     }
     signingConfigs {
+        // Rekindle: Upload-Schlüssel für den Play Store kommt im CI aus GitHub-Secrets (nie im Repo)
+        val uploadKeystore = System.getenv("REKINDLE_UPLOAD_KEYSTORE_FILE")
+        if (!uploadKeystore.isNullOrEmpty()) {
+            create("upload") {
+                storeFile = file(uploadKeystore)
+                storeType = "PKCS12"
+                storePassword = System.getenv("REKINDLE_UPLOAD_PASSWORD")
+                keyAlias = "rekindle-upload"
+                keyPassword = System.getenv("REKINDLE_UPLOAD_PASSWORD")
+            }
+        }
         getByName("debug") {
             storeFile = file("debug.keystore")
             storePassword = "android"
@@ -90,6 +102,7 @@ android {
             versionNameSuffix = "-debug"
         }
         getByName("release") {
+            signingConfigs.findByName("upload")?.let { signingConfig = it }
             isMinifyEnabled = true
             isShrinkResources = true
         }
