@@ -345,6 +345,7 @@ dependencies {
 
 licenseReport {
     configurations = arrayOf("releaseRuntimeClasspath", "coreLibraryDesugaring")
+    projects = arrayOf(project) // Rekindle: nur die Handy-App, nicht das Uhr-Modul
     renderers = arrayOf<ReportRenderer>(TextReportRenderer())
 }
 
