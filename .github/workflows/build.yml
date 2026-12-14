@@ -1,0 +1,55 @@
+# Rekindle: baut bei jedem Push und Pull Request eine Test-APK (Debug-Signatur).
+# Die APK liegt danach unter „Actions › Lauf › Artifacts“ zum Herunterladen.
+name: APK bauen
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      # Das Android-SDK ist auf dem Runner vorinstalliert; nur Lizenzen annehmen, fehlende Teile lädt Gradle selbst.
+      - name: Android-SDK-Lizenzen annehmen
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Debug-APK bauen
+        run: ./gradlew --no-daemon assembleDebug
+        env:
+          REKINDLE_VERSION_CODE: ${{ github.run_number }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rekindle-android-debug
+          path: build/outputs/apk/debug/*.apk
+      # Signiertes App-Bundle für den Play Store, sobald die Secrets REKINDLE_UPLOAD_KEYSTORE (Base64)
+      # und REKINDLE_UPLOAD_PASSWORD hinterlegt sind. versionCode = Laufnummer, steigt also bei jedem Bau.
+      - name: Upload-Schlüssel bereitstellen
+        id: key
+        env:
+          KEYSTORE_B64: ${{ secrets.REKINDLE_UPLOAD_KEYSTORE }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.p12"
+            echo "file=$RUNNER_TEMP/upload.p12" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Kein Upload-Schlüssel hinterlegt, Play-Store-Bundle wird übersprungen."
+          fi
+      - name: Play-Store-Bundle (AAB) bauen
+        if: steps.key.outputs.file != ''
+        run: ./gradlew --no-daemon bundleRelease
+        env:
+          REKINDLE_VERSION_CODE: ${{ github.run_number }}
+          REKINDLE_UPLOAD_KEYSTORE_FILE: ${{ steps.key.outputs.file }}
+          REKINDLE_UPLOAD_PASSWORD: ${{ secrets.REKINDLE_UPLOAD_PASSWORD }}
+      - uses: actions/upload-artifact@v4
+        if: steps.key.outputs.file != ''
+        with:
+          name: rekindle-android-playstore-${{ github.run_number }}
+          path: build/outputs/bundle/release/*.aab
