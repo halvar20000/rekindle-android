@@ -40,7 +40,7 @@ android {
     compileSdk = 37
     defaultConfig {
         applicationId = "org.rekindle.phone" // Rekindle: eigenes Paket (nicht zusammen mit KDE Connect auf einem Handy nutzen, beide brauchen Port 1716)
-        minSdk = 23 // https://apilevels.com/
+        minSdk = 26 // Rekindle: Play-Schutz verlangt mind. 24; 26 = Android 8 (https://apilevels.com/)
         targetSdk = 37
         // Rekindle: eigene Zählung für den Play Store; der CI-Bau setzt die Laufnummer (muss bei jedem Upload steigen)
         versionCode = System.getenv("REKINDLE_VERSION_CODE")?.toIntOrNull() ?: 1
