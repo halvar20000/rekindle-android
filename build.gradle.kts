@@ -39,11 +39,11 @@ android {
     namespace = "org.kde.kdeconnect_tp"
     compileSdk = 37
     defaultConfig {
-        applicationId = "org.kde.kdeconnect_tp"
+        applicationId = "org.rekindle.phone" // Rekindle: eigenes Paket (nicht zusammen mit KDE Connect auf einem Handy nutzen, beide brauchen Port 1716)
         minSdk = 23 // https://apilevels.com/
         targetSdk = 37
-        versionCode = 13706
-        versionName = "1.37.6"
+        versionCode = 1 // Rekindle: eigene Zählung für den Play Store
+        versionName = "0.1.0" // Basis: KDE Connect 1.37.6
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
     }
     buildFeatures {
