@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rekindle</string>
+    <string name="status_ready">Your Mac unlocks automatically while you wear this watch and it is unlocked.</string>
+    <string name="status_no_lock">Turn on a screen lock on the watch so it can unlock your Mac.</string>
+    <string name="unlocked_toast">Mac unlocked</string>
+</resources>

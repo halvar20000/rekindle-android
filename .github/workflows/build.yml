@@ -27,7 +27,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: rekindle-android-debug
-          path: build/outputs/apk/debug/*.apk
+          path: |
+            build/outputs/apk/debug/*.apk
+            wear/build/outputs/apk/debug/*.apk
       # Signiertes App-Bundle für den Play Store, sobald die Secrets REKINDLE_UPLOAD_KEYSTORE (Base64)
       # und REKINDLE_UPLOAD_PASSWORD hinterlegt sind. versionCode = Laufnummer, steigt also bei jedem Bau.
       - name: Upload-Schlüssel bereitstellen
@@ -52,4 +54,7 @@ jobs:
         if: steps.key.outputs.file != ''
         with:
           name: rekindle-android-playstore-${{ github.run_number }}
-          path: build/outputs/bundle/release/*.aab
+          # Handy-Bundle und Uhr-Bundle (wear-release.aab) im selben Release hochladen
+          path: |
+            build/outputs/bundle/release/*.aab
+            wear/build/outputs/bundle/release/*.aab
