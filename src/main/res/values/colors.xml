@@ -1,8 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
     <color name="launcher_background">#EA580C</color>
 
-    <!-- Whenever possible, don't hardcode colors here and rely on the default ones (eg: from the system or user theme) -->
-
+    <!-- Rekindle: feste Farben passend zu Rekindle OS (Orange, Stein-Grau, warmes Off-White).
+         Ersetzen die Material-You-Farben vom Hintergrundbild. KdeTheme.kt nutzt dieselben Werte. -->
+    <color name="rekindle_primary">#EA580C</color>
+    <color name="rekindle_on_primary">#FFFFFF</color>
+    <color name="rekindle_primary_container">#FFEDD5</color>
+    <color name="rekindle_on_primary_container">#7C2D12</color>
+    <color name="rekindle_secondary">#78716C</color>
+    <color name="rekindle_on_secondary">#FFFFFF</color>
+    <color name="rekindle_secondary_container">#EDECEA</color>
+    <color name="rekindle_on_secondary_container">#1C1917</color>
+    <color name="rekindle_tertiary">#D97706</color>
+    <color name="rekindle_on_tertiary">#FFFFFF</color>
+    <color name="rekindle_tertiary_container">#FEF3C7</color>
+    <color name="rekindle_on_tertiary_container">#78350F</color>
+    <color name="rekindle_background">#FAF9F7</color>
+    <color name="rekindle_on_background">#1C1917</color>
+    <color name="rekindle_surface">#FAF9F7</color>
+    <color name="rekindle_on_surface">#1C1917</color>
+    <color name="rekindle_surface_variant">#EDECEA</color>
+    <color name="rekindle_on_surface_variant">#57534E</color>
+    <color name="rekindle_outline">#A8A29E</color>
+    <color name="rekindle_outline_variant">#E7E5E4</color>
+    <color name="rekindle_surface_container_lowest">#FFFFFF</color>
+    <color name="rekindle_surface_container_low">#FFFFFF</color>
+    <color name="rekindle_surface_container">#F5F5F4</color>
+    <color name="rekindle_surface_container_high">#EFEDEB</color>
+    <color name="rekindle_surface_container_highest">#E7E5E4</color>
+    <color name="rekindle_error">#DC2626</color>
+    <color name="rekindle_on_error">#FFFFFF</color>
+    <color name="rekindle_error_container">#FEE2E2</color>
+    <color name="rekindle_on_error_container">#7F1D1D</color>
+    <color name="rekindle_inverse_surface">#292524</color>
+    <color name="rekindle_inverse_on_surface">#F5F5F4</color>
+    <color name="rekindle_inverse_primary">#FDBA74</color>
 </resources>

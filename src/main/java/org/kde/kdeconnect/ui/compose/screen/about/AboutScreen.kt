@@ -129,9 +129,7 @@ private fun AppInfoCard(
             tapCount++
 
             if (tapCount == 3) {
-                if (currentMillis - firstTapMillis!! <= 500) {
-                    onEasterEggTriggered()
-                }
+                // Rekindle: kein KDE-Osterei
                 tapCount = 0
                 firstTapMillis = null
             } else if (currentMillis - firstTapMillis!! > 500) {
@@ -217,13 +215,7 @@ private fun ActionButtons(
                 onClick = onLicensesClicked
             )
         }
-        list.add {
-            ActionIconTextButton(
-                textRes = R.string.about_kde,
-                iconRes = R.drawable.ic_kde_24dp,
-                onClick = onAboutKdeClicked
-            )
-        }
+        // Rekindle: kein Knopf 'Ueber KDE'
 
         if (aboutData.websiteURL != null) {
             list.add {
