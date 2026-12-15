@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rekindle: Leiste unten -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/rekindle_nav_mac"
+        android:icon="@drawable/ic_device_laptop_32dp"
+        android:title="@string/rekindle_tab_mac" />
+    <item
+        android:id="@+id/rekindle_nav_add"
+        android:icon="@drawable/ic_action_content_add_circle_outline_32dp"
+        android:title="@string/rekindle_tab_add" />
+    <item
+        android:id="@+id/rekindle_nav_settings"
+        android:icon="@drawable/ic_settings_white_32dp"
+        android:title="@string/settings" />
+    <item
+        android:id="@+id/rekindle_nav_about"
+        android:icon="@drawable/ic_baseline_info_24"
+        android:title="@string/about" />
+</menu>

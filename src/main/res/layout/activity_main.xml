@@ -13,24 +13,43 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <androidx.coordinatorlayout.widget.CoordinatorLayout
-        android:id="@+id/coordinatorLayout"
-        android:layout_height="match_parent"
+    <!-- Rekindle: Leiste unten (Mac, Hinzufügen, Einstellungen, Über) statt Seitenmenü -->
+    <LinearLayout
         android:layout_width="match_parent"
-        tools:context="org.kde.kdeconnect.ui.MainActivity">
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
-        <include layout="@layout/toolbar" android:id="@+id/toolbar_layout"/>
-
-        <FrameLayout
-            android:id="@+id/container"
-            android:descendantFocusability="afterDescendants"
-            android:focusable="false"
+        <androidx.coordinatorlayout.widget.CoordinatorLayout
+            android:id="@+id/coordinatorLayout"
+            android:layout_height="0dp"
+            android:layout_weight="1"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior"
-            />
+            tools:context="org.kde.kdeconnect.ui.MainActivity">
 
-    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+            <include layout="@layout/toolbar" android:id="@+id/toolbar_layout"/>
+
+            <FrameLayout
+                android:id="@+id/container"
+                android:descendantFocusability="afterDescendants"
+                android:focusable="false"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:layout_behavior="@string/appbar_scrolling_view_behavior"
+                />
+
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/bottom_nav"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?attr/colorSurfaceContainerLowest"
+            app:itemActiveIndicatorStyle="@style/RekindleNavIndicator"
+            app:itemIconTint="@color/rekindle_nav_item"
+            app:itemTextColor="@color/rekindle_nav_item"
+            app:labelVisibilityMode="labeled"
+            app:menu="@menu/rekindle_bottom_nav" />
+    </LinearLayout>
 
     <com.google.android.material.navigation.NavigationView
         android:id="@+id/navigation_drawer"

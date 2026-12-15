@@ -6,6 +6,21 @@
 
 package org.kde.kdeconnect.ui.compose.screen.device
 
+import androidx.annotation.DrawableRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -34,7 +49,6 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.kde.kdeconnect.extensions.safeDrawingBottomPadding
 import org.kde.kdeconnect.plugins.Plugin
 import org.kde.kdeconnect.plugins.clipboard.ClipboardPlugin
@@ -46,6 +60,8 @@ import org.kde.kdeconnect.ui.compose.KdeTheme
 import org.kde.kdeconnect.ui.compose.components.KdeThemePreviews
 import org.kde.kdeconnect_tp.R
 
+// Rekindle: Startseite "Mein Mac" im Stil von Rekindle OS: Kopfkarte mit dem Mac,
+// Karte "Mac entsperren", darunter die Aktionen als Kacheln mit farbigen Symbolen.
 @Composable
 fun PluginsScreen(
     pluginsWithButtons: List<Plugin.PluginUiButton>,
@@ -54,6 +70,10 @@ fun PluginsScreen(
     onButtonClick: (Plugin.PluginUiButton) -> Unit,
     actionNeedPermissions: (plugin: Plugin) -> Unit,
     actionNeedOptionalPermissions: (plugin: Plugin) -> Unit,
+    deviceName: String = "",
+    @DrawableRes deviceIcon: Int? = null,
+    statusLine: String? = null,
+    showUnlockCard: Boolean = false,
 ) {
     PluginsScreenContent(
         pluginsWithButtons = pluginsWithButtons,
@@ -62,8 +82,26 @@ fun PluginsScreen(
         onButtonClick = onButtonClick,
         actionNeedPermissions = actionNeedPermissions,
         actionNeedOptionalPermissions = actionNeedOptionalPermissions,
+        deviceName = deviceName,
+        deviceIcon = deviceIcon,
+        statusLine = statusLine,
+        showUnlockCard = showUnlockCard,
     )
 }
+
+private val RekindleOrange = Color(0xFFEA580C)
+private val RekindleAmber = Color(0xFFF59E0B)
+private val RekindleGreen = Color(0xFF16A34A)
+
+// Farben der Symbolkacheln, der Reihe nach wie in den Rekindle-Systemeinstellungen
+private val TileColors = listOf(
+    Color(0xFFEA580C), // Orange
+    Color(0xFFF59E0B), // Bernstein
+    Color(0xFF1D4ED8), // Blau
+    Color(0xFF15803D), // Grün
+    Color(0xFF78716C), // Stein
+    Color(0xFF9333EA), // Violett
+)
 
 @Composable
 private fun PluginsScreenContent(
@@ -73,31 +111,43 @@ private fun PluginsScreenContent(
     onButtonClick: (Plugin.PluginUiButton) -> Unit,
     actionNeedPermissions: (plugin: Plugin) -> Unit,
     actionNeedOptionalPermissions: (plugin: Plugin) -> Unit,
+    deviceName: String = "",
+    @DrawableRes deviceIcon: Int? = null,
+    statusLine: String? = null,
+    showUnlockCard: Boolean = false,
 ) {
     val bottomPadding = safeDrawingBottomPadding().calculateBottomPadding()
 
-    Surface(modifier = Modifier.fillMaxSize()) {
+    Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(state = rememberScrollState())
-                .padding(top = 16.dp, bottom = bottomPadding)
+                .padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = bottomPadding + 24.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            val numColumns = LocalResources.current.getInteger(R.integer.plugins_columns)
+            if (deviceName.isNotEmpty()) {
+                DeviceHeroCard(deviceName = deviceName, deviceIcon = deviceIcon, statusLine = statusLine)
+            }
+            if (showUnlockCard) {
+                UnlockCard()
+            }
 
-            PluginButtons(
-                buttons = pluginsWithButtons,
-                numColumns = numColumns,
-                onButtonClick = onButtonClick
-            )
-            Spacer(modifier = Modifier.padding(vertical = 6.dp))
+            val numColumns = LocalResources.current.getInteger(R.integer.plugins_columns)
+            if (pluginsWithButtons.isNotEmpty()) {
+                SectionLabel(stringResource(R.string.rekindle_actions))
+                PluginButtons(
+                    buttons = pluginsWithButtons,
+                    numColumns = numColumns,
+                    onButtonClick = onButtonClick
+                )
+            }
             if (pluginsNeedPermissions.isNotEmpty()) {
                 PluginsWithoutPermissions(
                     title = stringResource(id = R.string.plugins_need_permission),
                     plugins = pluginsNeedPermissions,
                     action = actionNeedPermissions,
                 )
-                Spacer(modifier = Modifier.padding(vertical = 2.dp))
             }
             if (pluginsNeedOptionalPermissions.isNotEmpty()) {
                 PluginsWithoutPermissions(
@@ -111,33 +161,142 @@ private fun PluginsScreenContent(
 }
 
 @Composable
+private fun SectionLabel(text: String) {
+    Text(
+        text = text.uppercase(),
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier
+            .padding(start = 6.dp, top = 6.dp)
+            .semantics { heading() }
+    )
+}
+
+@Composable
+private fun DeviceHeroCard(deviceName: String, @DrawableRes deviceIcon: Int?, statusLine: String?) {
+    Card(
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier.padding(18.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(60.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(Brush.linearGradient(listOf(Color(0xFFFB923C), RekindleOrange))),
+                contentAlignment = Alignment.Center
+            ) {
+                if (deviceIcon != null) {
+                    Icon(
+                        painter = painterResource(id = deviceIcon),
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(32.dp)
+                    )
+                }
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    text = deviceName,
+                    style = MaterialTheme.typography.titleLarge,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(
+                        modifier = Modifier
+                            .size(8.dp)
+                            .clip(CircleShape)
+                            .background(RekindleGreen)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = stringResource(R.string.rekindle_connected),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = RekindleGreen
+                    )
+                }
+                if (statusLine != null) {
+                    Text(
+                        text = statusLine,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun UnlockCard() {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(MaterialTheme.shapes.large)
+            .background(Brush.linearGradient(listOf(RekindleOrange, RekindleAmber)))
+            .padding(18.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .clip(CircleShape)
+                    .background(Color.White.copy(alpha = 0.22f)),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    painter = painterResource(id = R.drawable.ic_rekindle_unlock),
+                    contentDescription = null,
+                    tint = Color.White,
+                    modifier = Modifier.size(24.dp)
+                )
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    text = stringResource(R.string.rekindle_unlock_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White
+                )
+                Text(
+                    text = stringResource(R.string.rekindle_unlock_card_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color.White.copy(alpha = 0.92f)
+                )
+            }
+        }
+    }
+}
+
+@Composable
 private fun PluginButtons(
     buttons: List<Plugin.PluginUiButton>,
     numColumns: Int,
     onButtonClick: (Plugin.PluginUiButton) -> Unit
 ) {
-    Column(modifier = Modifier.padding(horizontal = 16.dp)) {
-        val buttonIter = buttons.iterator()
-
-        while (buttonIter.hasNext()) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        buttons.withIndex().chunked(numColumns).forEach { row ->
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                repeat(times = numColumns) {
-                    if (buttonIter.hasNext()) {
-                        val button = buttonIter.next()
-
-                        PluginButton(
-                            button = button,
-                            modifier = Modifier.weight(1f),
-                            onClick = { onButtonClick(button) }
-                        )
-                    } else {
-                        Spacer(modifier = Modifier.weight(1f))
-                    }
+                row.forEach { (index, button) ->
+                    PluginButton(
+                        button = button,
+                        tileColor = TileColors[index % TileColors.size],
+                        modifier = Modifier.weight(1f),
+                        onClick = { onButtonClick(button) }
+                    )
+                }
+                repeat(numColumns - row.size) {
+                    Spacer(modifier = Modifier.weight(1f))
                 }
             }
         }
@@ -148,28 +307,44 @@ private fun PluginButtons(
 @Composable
 private fun PluginButton(
     button: Plugin.PluginUiButton,
+    tileColor: Color,
     modifier: Modifier,
     onClick: () -> Unit
 ) {
     Card(
         shape = MaterialTheme.shapes.medium,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
         modifier = modifier.semantics { role = Role.Button },
         onClick = onClick
     ) {
         Column(
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 8.dp, vertical = 14.dp)
         ) {
-            Icon(
-                painter = painterResource(id = button.iconRes),
-                modifier = Modifier.padding(top = 12.dp),
-                contentDescription = null
-            )
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(tileColor),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    painter = painterResource(id = button.iconRes),
+                    contentDescription = null,
+                    tint = Color.White,
+                    modifier = Modifier.size(24.dp)
+                )
+            }
             Text(
                 text = button.name,
+                style = MaterialTheme.typography.labelMedium,
+                textAlign = TextAlign.Center,
                 maxLines = 2,
                 minLines = 2,
-                fontSize = 18.sp,
                 overflow = TextOverflow.Ellipsis
             )
         }
@@ -182,21 +357,40 @@ private fun PluginsWithoutPermissions(
     plugins: Collection<Plugin>,
     action: (plugin: Plugin) -> Unit
 ) {
-    Text(
-        text = title,
-        modifier = Modifier
-            .padding(horizontal = 16.dp, vertical = 6.dp)
-            .semantics { heading() }
-    )
-    plugins.forEach { plugin ->
-        Text(
-            text = plugin.displayName,
-            modifier = Modifier
-                .fillMaxWidth()
-                .clickable { action(plugin) }
-                .padding(start = 28.dp, end = 16.dp, top = 12.dp, bottom = 12.dp)
-                .semantics { role = Role.Button }
-        )
+    SectionLabel(title)
+    Card(
+        shape = MaterialTheme.shapes.medium,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        plugins.forEachIndexed { index, plugin ->
+            if (index > 0) {
+                HorizontalDivider(
+                    modifier = Modifier.padding(start = 16.dp),
+                    color = MaterialTheme.colorScheme.outlineVariant
+                )
+            }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { action(plugin) }
+                    .padding(horizontal = 16.dp, vertical = 14.dp)
+                    .semantics { role = Role.Button },
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = plugin.displayName,
+                    style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.weight(1f)
+                )
+                Text(
+                    text = "›",
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.outline
+                )
+            }
+        }
     }
 }
 
