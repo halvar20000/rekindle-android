@@ -27,11 +27,19 @@ object WatchBridge {
     const val PATH_REQUEST = "/rekindle/unlock"
     const val PATH_REPLY = "/rekindle/unlock/reply"
 
+    // Alle verbundenen Uhren fragen (nicht nur per Fähigkeit gefundene): eine Uhr ohne Rekindle-App antwortet
+    // einfach nicht. Die Fähigkeit allein hat auf der Galaxy Watch nicht zuverlässig gemeldet.
     private fun watches(context: Context): Set<Node> = try {
-        Tasks.await(
-            Wearable.getCapabilityClient(context).getCapability(CAPABILITY, CapabilityClient.FILTER_REACHABLE),
-            3, TimeUnit.SECONDS
-        ).nodes
+        val byCapability = try {
+            Tasks.await(
+                Wearable.getCapabilityClient(context).getCapability(CAPABILITY, CapabilityClient.FILTER_REACHABLE),
+                2, TimeUnit.SECONDS
+            ).nodes
+        } catch (_: Exception) {
+            emptySet()
+        }
+        byCapability + Tasks.await(Wearable.getNodeClient(context).connectedNodes, 2, TimeUnit.SECONDS)
+            .filter { it.isNearby }
     } catch (e: Exception) {
         // Keine Uhr, keine Google-Play-Dienste oder Zeitüberschreitung
         emptySet()
@@ -52,6 +60,7 @@ object WatchBridge {
             when (reply) {
                 "ok|$nonce" -> { ok.set(true); done.countDown() }
                 "no|$nonce" -> if (answered.incrementAndGet() >= nodes.size) done.countDown()
+                else -> Unit
             }
         }
         return try {

@@ -83,6 +83,8 @@ object UnlockRequests {
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setTimeoutAfter(TTL_MS)
             .setAutoCancel(true)
+            // Nicht auf die Uhr spiegeln: dort würde „Entsperren“ nur das Handy öffnen, ohne Fingerabdruck
+            .setLocalOnly(true)
             .setContentIntent(pi)
             .addAction(0, context.getString(R.string.rekindle_unlock_action), pi)
             .build()
