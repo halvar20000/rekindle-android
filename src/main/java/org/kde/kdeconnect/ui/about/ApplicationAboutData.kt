@@ -16,10 +16,11 @@ val applicationAboutData = AboutData(
         name = R.string.kde_connect,
         icon = R.drawable.icon,
         versionName = BuildConfig.VERSION_NAME,
-        bugURL = "https://bugs.kde.org/enter_bug.cgi?product=kdeconnect&amp;component=android-application",
-        websiteURL = "https://kdeconnect.kde.org/",
-        sourceCodeURL = "https://invent.kde.org/network/kdeconnect-android/",
-        donateURL = "https://kde.org/community/donations/?app=kdeconnect-android&source=in-app",
+        // Rekindle: eigene Links. Die App basiert auf KDE Connect; die Autoren bleiben unten genannt.
+        bugURL = "https://github.com/halvar20000/rekindle-android/issues",
+        websiteURL = "https://github.com/halvar20000/rekindle-os",
+        sourceCodeURL = "https://github.com/halvar20000/rekindle-android",
+        donateURL = null,
         authorsFooterText = R.string.everyone_else,
         authors = listOf(
             // Have you made some contributions and think your name should be here? Open a MR to add yourself to the list :)
