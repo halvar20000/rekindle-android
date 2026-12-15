@@ -93,6 +93,7 @@ class MainActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
         override fun handleOnBackPressed() {
             mCurrentMenuEntry = mCurrentDevice?.let { deviceIdToMenuEntryId(it) } ?: MENU_ENTRY_ADD_DEVICE
             mNavigationView.setCheckedItem(mCurrentMenuEntry)
+            checkBottomNav(if (mCurrentDevice != null) R.id.rekindle_nav_mac else R.id.rekindle_nav_add)
             setContentFragment(mCurrentDevice?.let { DeviceFragment.newInstance(it, false) } ?: PairingFragment())
         }
     }
@@ -121,6 +122,15 @@ class MainActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
         val mNavViewDeviceType = mDrawerHeader.findViewById<ImageView>(R.id.device_type)
 
         setSupportActionBar(binding.toolbarLayout.toolbar)
+        // Rekindle: auf dem Handy Leiste unten statt Seitenmenü
+        val bottomNav = binding.bottomNav
+        if (bottomNav != null) {
+            mDrawerLayout?.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
+            mDrawerLayout = null
+            supportActionBar?.setDisplayHomeAsUpEnabled(false)
+            bottomNav.setOnItemSelectedListener { item -> onBottomNavSelected(item.itemId) }
+            bottomNav.setOnItemReselectedListener { item -> onBottomNavSelected(item.itemId) }
+        }
         mDrawerLayout?.let {
             supportActionBar?.setDisplayHomeAsUpEnabled(true)
             val mDrawerToggle = DrawerToggle(it).apply { syncState() }
@@ -331,12 +341,52 @@ class MainActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             } else {
                 mNavigationView.setCheckedItem(mCurrentMenuEntry)
             }
+            checkBottomNav(R.id.rekindle_nav_mac)
             setContentFragment(DeviceFragment.newInstance(deviceId, fromDeviceList))
         } else {
             mCurrentMenuEntry = MENU_ENTRY_ADD_DEVICE
             mNavigationView.setCheckedItem(mCurrentMenuEntry)
+            checkBottomNav(R.id.rekindle_nav_add)
             setContentFragment(PairingFragment())
         }
+    }
+
+    /** Rekindle: markiert einen Eintrag der Leiste unten, ohne ihn auszulösen */
+    private fun checkBottomNav(itemId: Int) {
+        binding.bottomNav?.menu?.findItem(itemId)?.isChecked = true
+    }
+
+    /** Rekindle: Eintrag der Leiste unten gewählt */
+    private fun onBottomNavSelected(itemId: Int): Boolean {
+        when (itemId) {
+            R.id.rekindle_nav_mac -> {
+                val deviceId = mCurrentDevice
+                    ?: preferences.getString(STATE_SELECTED_DEVICE, null)
+                    ?: KdeConnect.getInstance().devices.values.firstOrNull { it.isPaired }?.deviceId
+                if (deviceId == null) {
+                    // Noch kein Mac gekoppelt: zur Seite "Hinzufügen"
+                    onDeviceSelected(null)
+                    return false
+                }
+                onDeviceSelected(deviceId)
+            }
+            R.id.rekindle_nav_add -> {
+                mCurrentMenuEntry = MENU_ENTRY_ADD_DEVICE
+                mCurrentDevice = null
+                preferences.edit { putString(STATE_SELECTED_DEVICE, null) }
+                setContentFragment(PairingFragment())
+            }
+            R.id.rekindle_nav_settings -> {
+                mCurrentMenuEntry = MENU_ENTRY_SETTINGS
+                setContentFragment(SettingsFragment())
+            }
+            R.id.rekindle_nav_about -> {
+                mCurrentMenuEntry = MENU_ENTRY_ABOUT
+                setContentFragment(AboutFragment.newInstance())
+            }
+            else -> return false
+        }
+        return true
     }
 
     private val currentFragment: Fragment?

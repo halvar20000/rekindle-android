@@ -483,4 +483,10 @@
   <string name="runcommand_clear_output">Effacer la sortie</string>
   <string name="pref_mpris_volume_control_title">Touches matérielles de volume</string>
   <string name="pref_mpris_volume_control_summary">Contrôler le volume multimédia du périphérique connecté à l\'aide des boutons matériels de ce téléphone</string>
+    <string name="rekindle_connected">Connecté</string>
+    <string name="rekindle_actions">Actions</string>
+    <string name="rekindle_unlock_card_desc">La montre déverrouille le Mac automatiquement tant que vous la portez. Sur le téléphone, confirmez avec votre empreinte.</string>
+    <string name="rekindle_tab_mac">Mac</string>
+    <string name="rekindle_tab_add">Ajouter</string>
+    <string name="rekindle_my_mac">Mon Mac</string>
 </resources>
