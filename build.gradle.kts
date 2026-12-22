@@ -286,6 +286,8 @@ dependencies {
 
     implementation(libs.androidx.media)
     implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.biometric) // Rekindle: Fingerabdruck zum Entsperren des Macs
+    implementation(libs.play.services.wearable) // Rekindle: Galaxy Watch (Wear OS Data Layer)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.preference.ktx)
     implementation(libs.androidx.recyclerview)
@@ -343,6 +345,7 @@ dependencies {
 
 licenseReport {
     configurations = arrayOf("releaseRuntimeClasspath", "coreLibraryDesugaring")
+    projects = arrayOf(project) // Rekindle: nur die Handy-App, nicht das Uhr-Modul
     renderers = arrayOf<ReportRenderer>(TextReportRenderer())
 }
 

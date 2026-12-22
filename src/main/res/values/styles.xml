@@ -6,8 +6,44 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
 
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- NoActionBar because we use a Toolbar widget as ActionBar -->
-    <style name="KdeConnectThemeBase" parent="Theme.Material3.DynamicColors.DayNight.NoActionBar">
+    <!-- Rekindle: feste Rekindle-Farben statt DynamicColors (Material You) und Schrift Inter -->
+    <style name="KdeConnectThemeBase" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- The main color attributes -->
+        <item name="colorPrimary">@color/rekindle_primary</item>
+        <item name="colorOnPrimary">@color/rekindle_on_primary</item>
+        <item name="colorPrimaryContainer">@color/rekindle_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/rekindle_on_primary_container</item>
+        <item name="colorSecondary">@color/rekindle_secondary</item>
+        <item name="colorOnSecondary">@color/rekindle_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/rekindle_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/rekindle_on_secondary_container</item>
+        <item name="colorTertiary">@color/rekindle_tertiary</item>
+        <item name="colorOnTertiary">@color/rekindle_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/rekindle_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/rekindle_on_tertiary_container</item>
+        <item name="android:colorBackground">@color/rekindle_background</item>
+        <item name="colorOnBackground">@color/rekindle_on_background</item>
+        <item name="colorSurface">@color/rekindle_surface</item>
+        <item name="colorOnSurface">@color/rekindle_on_surface</item>
+        <item name="colorSurfaceVariant">@color/rekindle_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/rekindle_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/rekindle_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/rekindle_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/rekindle_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/rekindle_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/rekindle_surface_container_highest</item>
+        <item name="colorOutline">@color/rekindle_outline</item>
+        <item name="colorOutlineVariant">@color/rekindle_outline_variant</item>
+        <item name="colorError">@color/rekindle_error</item>
+        <item name="colorOnError">@color/rekindle_on_error</item>
+        <item name="colorErrorContainer">@color/rekindle_error_container</item>
+        <item name="colorOnErrorContainer">@color/rekindle_on_error_container</item>
+        <item name="android:colorAccent">@color/rekindle_primary</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+        <item name="shapeAppearanceCornerSmall">@style/RekindleShapeSmall</item>
+        <item name="shapeAppearanceCornerMedium">@style/RekindleShapeMedium</item>
+        <item name="shapeAppearanceCornerLarge">@style/RekindleShapeLarge</item>
         <!-- Drawable definitions and overrides -->
 
         <item name="materialCardViewStyle">@style/KdeConnectCardStyle</item>
@@ -16,6 +52,39 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
         <item name="alertDialogTheme">@style/KdeConnectDialogStyle</item>
 
         <item name="actionOverflowMenuStyle">@style/KdeConnectOverflowMenuStyle</item>
+    </style>
+
+    <style name="RekindleShapeSmall" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+    <style name="RekindleShapeMedium" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+    <style name="RekindleShapeLarge" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">22dp</item>
+    </style>
+
+    <!-- Rekindle: hellorange Markierung hinter dem aktiven Symbol der Leiste unten -->
+    <style name="RekindleNavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/rekindle_primary_container</item>
+    </style>
+
+    <!-- Rekindle: großer fetter Titel oben wie in macOS -->
+    <style name="RekindleToolbarTitle" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">@font/inter_bold</item>
+        <item name="fontFamily">@font/inter_bold</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+
+    <style name="RekindleToolbarSubtitle" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="fontFamily">@font/inter_regular</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
     </style>
 
     <!-- Show the overflow menu below the "three dots" button instead of on top of it, like the Compose menus -->

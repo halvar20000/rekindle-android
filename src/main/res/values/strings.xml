@@ -670,4 +670,16 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="pref_mpris_volume_control_summary">Control the connected device\'s media volume using this phone\'s hardware buttons</string>
 
     <string name="pref_notification_screen_off_key" translatable="false">pref_notification_screen_off</string>
+    <!-- Rekindle: Mac entsperren -->
+    <string name="rekindle_unlock_title">Unlock Mac</string>
+    <string name="rekindle_unlock_desc">Unlock the Mac with this phone or your Galaxy Watch</string>
+    <string name="rekindle_unlock_notification">%1$s wants to unlock. Confirm with your fingerprint.</string>
+    <string name="rekindle_unlock_action">Unlock</string>
+    <string name="rekindle_unlock_prompt_title">Unlock Mac?</string>
+    <string name="rekindle_connected">Connected</string>
+    <string name="rekindle_actions">Actions</string>
+    <string name="rekindle_unlock_card_desc">Your watch unlocks the Mac automatically while you wear it. On the phone, confirm with your fingerprint.</string>
+    <string name="rekindle_tab_mac">Mac</string>
+    <string name="rekindle_tab_add">Add</string>
+    <string name="rekindle_my_mac">My Mac</string>
 </resources>

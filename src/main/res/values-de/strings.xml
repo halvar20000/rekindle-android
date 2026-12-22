@@ -452,4 +452,16 @@
   <string name="pref_presenter_enable_volume_keys_summary">Unter den Android-Versionen 13–15 im Standby-Modus nicht unterstützt</string>
   <string name="presenter_volume_keys_foreground_tip">Sie können den Bildschirm aktiviert lassen, um mithilfe der Lautstärketasten zur vorherigen/nächsten Folie zu wechseln</string>
   <string name="presenter_volume_keys_tip">Sie können Ihr Gerät sperren oder den Bildschirm aktiviert lassen, während Sie mithilfe der Lautstärketasten zur vorherigen/nächsten Folie wechseln</string>
+    <!-- Rekindle: Mac entsperren -->
+    <string name="rekindle_unlock_title">Mac entsperren</string>
+    <string name="rekindle_unlock_desc">Den Mac mit diesem Handy oder der Galaxy Watch entsperren</string>
+    <string name="rekindle_unlock_notification">%1$s möchte entsperren. Mit Fingerabdruck bestätigen.</string>
+    <string name="rekindle_unlock_action">Entsperren</string>
+    <string name="rekindle_unlock_prompt_title">Mac entsperren?</string>
+    <string name="rekindle_connected">Verbunden</string>
+    <string name="rekindle_actions">Aktionen</string>
+    <string name="rekindle_unlock_card_desc">Die Uhr entsperrt den Mac automatisch, solange du sie trägst. Am Handy bestätigst du mit dem Fingerabdruck.</string>
+    <string name="rekindle_tab_mac">Mac</string>
+    <string name="rekindle_tab_add">Hinzufügen</string>
+    <string name="rekindle_my_mac">Mein Mac</string>
 </resources>

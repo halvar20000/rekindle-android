@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="status_ready">Dein Mac entsperrt sich automatisch, solange du diese Uhr trägst und sie entsperrt ist.</string>
+    <string name="status_no_lock">Schalte auf der Uhr eine Displaysperre ein, damit sie deinen Mac entsperren kann.</string>
+    <string name="unlocked_toast">Mac entsperrt</string>
+</resources>

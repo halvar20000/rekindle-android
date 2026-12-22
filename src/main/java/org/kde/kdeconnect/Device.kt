@@ -325,6 +325,10 @@ class Device : PacketReceiver {
     val isReachable: Boolean
         get() = links.isNotEmpty()
 
+    /** Rekindle: Adresse im WLAN, falls das Gerät über das Netz verbunden ist (für das Entsperren). */
+    val lanAddress: java.net.InetAddress?
+        get() = links.filterIsInstance<org.kde.kdeconnect.backends.lan.LanLink>().firstOrNull()?.remoteAddress
+
     fun addLink(link: BaseLink) {
         var unsent = emptyList<NetworkPacketWithCallback>()
         synchronized(sendChannel) {
