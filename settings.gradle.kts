@@ -30,3 +30,6 @@ buildscript {
 }
 
 rootProject.name = "kdeconnect-android"
+
+// Rekindle: App für die Galaxy Watch (Wear OS), gleiche applicationId wie die Handy-App
+include(":wear")

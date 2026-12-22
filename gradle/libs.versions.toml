@@ -4,6 +4,8 @@ androidDesugarJdkLibs = "2.1.5"
 androidGradlePlugin = "9.5.3"
 androidSmsmms = "kdeconnect-1-21-0"
 appcompat = "1.8.0"
+biometric = "1.1.0"
+playServicesWearable = "19.0.0"
 bcpkixJdk18on = "1.87"
 classindexksp = "1.2"
 coil = "3.6.3"
@@ -43,6 +45,8 @@ univocityParsers = "2.9.1"
 android-desugarJdkLibsNio = { module = "com.android.tools:desugar_jdk_libs_nio", version.ref = "androidDesugarJdkLibs" }
 android-smsmms = { module = "org.kde.invent.sredman:android-smsmms", version.ref = "androidSmsmms" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
+androidx-biometric = { module = "androidx.biometric:biometric", version.ref = "biometric" }
+play-services-wearable = { module = "com.google.android.gms:play-services-wearable", version.ref = "playServicesWearable" }
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
 androidx-compose-material3 = { module = "androidx.compose.material3:material3", version.ref = "composeMaterial3" }
 androidx-compose-material-icons = { module = "androidx.compose.material:material-icons-core", version.ref = "composeMaterialIcons" }

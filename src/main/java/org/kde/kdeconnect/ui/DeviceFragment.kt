@@ -38,6 +38,7 @@ import org.kde.kdeconnect.helpers.security.SslHelper
 import org.kde.kdeconnect.plugins.Plugin
 import org.kde.kdeconnect.plugins.battery.BatteryPlugin
 import org.kde.kdeconnect.plugins.connectivityreport.ConnectivityReportPlugin
+import org.kde.kdeconnect.plugins.rekindleunlock.RekindleUnlockPlugin
 import org.kde.kdeconnect.ui.compose.KdeTheme
 import org.kde.kdeconnect.ui.compose.screen.device.DeviceErrorScreen
 import org.kde.kdeconnect.ui.compose.screen.device.DevicePairingScreen
@@ -172,7 +173,8 @@ class DeviceFragment : BaseFragment<ActivityDeviceBinding>() {
         super.onViewCreated(view, savedInstanceState)
         binding.deviceView.setupBottomPadding()
         device?.apply {
-            setActionBarText(name)
+            // Rekindle: großer Titel wie im Mockup, der Name steht in der Kopfkarte
+            setActionBarText(getString(R.string.rekindle_my_mac))
             removePairingCallback(pairingCallback)
             addPairingCallback(pairingCallback)
             removePluginsChangedListener(pluginsChangedListener)
@@ -227,11 +229,10 @@ class DeviceFragment : BaseFragment<ActivityDeviceBinding>() {
         //Once in-app, there is no point in keep displaying the notification if any
         device.hidePairingNotification()
 
-        if (device.isPaired && device.isReachable) {
-            displayBatteryInfoIfPossible()
-        } else {
-            setActionBarSubtitle(null)
-        }
+        // Rekindle: Akku und Verbindung stehen jetzt in der Kopfkarte statt in der Titelleiste
+        setActionBarSubtitle(null)
+        val statusLine = if (device.isPaired && device.isReachable) deviceStatusLine() else null
+        val showUnlockCard = device.getPlugin<RekindleUnlockPlugin>() != null
 
         binding.deviceView.apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
@@ -257,6 +258,10 @@ class DeviceFragment : BaseFragment<ActivityDeviceBinding>() {
                                     pluginsWithButtons = pluginsWithButtons,
                                     pluginsNeedPermissions = pluginsNeedPermissions,
                                     pluginsNeedOptionalPermissions = pluginsNeedOptionalPermissions,
+                                    deviceName = device.name,
+                                    deviceIcon = device.iconDrawable,
+                                    statusLine = statusLine,
+                                    showUnlockCard = showUnlockCard,
                                     onButtonClick = { button -> button.onClick(requireActivity()) },
                                     actionNeedPermissions = { plugin ->
                                         plugin.permissionExplanationDialog.show(
@@ -358,7 +363,7 @@ class DeviceFragment : BaseFragment<ActivityDeviceBinding>() {
     /**
      * This method tries to display status info (battery and connectivity) for the remote device.
      */
-    private fun displayBatteryInfoIfPossible() {
+    private fun deviceStatusLine(): String? {
         val batteryPlugin = device?.getPlugin<BatteryPlugin>()
         val connectivityPlugin = device?.getPlugin<ConnectivityReportPlugin>()
 
@@ -387,13 +392,11 @@ class DeviceFragment : BaseFragment<ActivityDeviceBinding>() {
             null
         }
 
-        val fullSubtitle = when {
+        return when {
             batteryStatus != null && connectivityStatus != null -> "$batteryStatus  •  $connectivityStatus"
             batteryStatus != null -> batteryStatus
             connectivityStatus != null -> connectivityStatus
             else -> null
         }
-
-        setActionBarSubtitle(fullSubtitle)
     }
 }

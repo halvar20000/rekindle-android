@@ -46,6 +46,10 @@ class LanLink(
 
     override val name = "LanLink"
 
+    /** Rekindle: IP-Adresse des Macs, damit sich die Entsperr-Verbindung (Port 1765) dorthin aufbauen kann. */
+    val remoteAddress: java.net.InetAddress?
+        get() = socket.inetAddress
+
     override fun disconnect() {
         Log.i(TAG, "Disconnect socket: ${socket.hashCode()}")
         try {

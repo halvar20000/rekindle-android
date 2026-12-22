@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Rekindle: feste Farben passend zu Rekindle OS (Orange, Stein-Grau, warmes Off-White).
+         Ersetzen die Material-You-Farben vom Hintergrundbild. KdeTheme.kt nutzt dieselben Werte. -->
+    <color name="rekindle_primary">#FB923C</color>
+    <color name="rekindle_on_primary">#431407</color>
+    <color name="rekindle_primary_container">#9A3412</color>
+    <color name="rekindle_on_primary_container">#FFEDD5</color>
+    <color name="rekindle_secondary">#A8A29E</color>
+    <color name="rekindle_on_secondary">#1C1917</color>
+    <color name="rekindle_secondary_container">#292524</color>
+    <color name="rekindle_on_secondary_container">#F5F5F4</color>
+    <color name="rekindle_tertiary">#FBBF24</color>
+    <color name="rekindle_on_tertiary">#451A03</color>
+    <color name="rekindle_tertiary_container">#78350F</color>
+    <color name="rekindle_on_tertiary_container">#FEF3C7</color>
+    <color name="rekindle_background">#0C0A09</color>
+    <color name="rekindle_on_background">#F5F5F4</color>
+    <color name="rekindle_surface">#0C0A09</color>
+    <color name="rekindle_on_surface">#F5F5F4</color>
+    <color name="rekindle_surface_variant">#292524</color>
+    <color name="rekindle_on_surface_variant">#A8A29E</color>
+    <color name="rekindle_outline">#78716C</color>
+    <color name="rekindle_outline_variant">#292524</color>
+    <color name="rekindle_surface_container_lowest">#0C0A09</color>
+    <color name="rekindle_surface_container_low">#1C1917</color>
+    <color name="rekindle_surface_container">#1C1917</color>
+    <color name="rekindle_surface_container_high">#292524</color>
+    <color name="rekindle_surface_container_highest">#44403C</color>
+    <color name="rekindle_error">#F87171</color>
+    <color name="rekindle_on_error">#450A0A</color>
+    <color name="rekindle_error_container">#7F1D1D</color>
+    <color name="rekindle_on_error_container">#FEE2E2</color>
+    <color name="rekindle_inverse_surface">#F5F5F4</color>
+    <color name="rekindle_inverse_on_surface">#1C1917</color>
+    <color name="rekindle_inverse_primary">#EA580C</color>
+</resources>
