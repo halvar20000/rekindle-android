@@ -458,4 +458,10 @@
     <string name="rekindle_unlock_notification">%1$s möchte entsperren. Mit Fingerabdruck bestätigen.</string>
     <string name="rekindle_unlock_action">Entsperren</string>
     <string name="rekindle_unlock_prompt_title">Mac entsperren?</string>
+    <string name="rekindle_connected">Verbunden</string>
+    <string name="rekindle_actions">Aktionen</string>
+    <string name="rekindle_unlock_card_desc">Die Uhr entsperrt den Mac automatisch, solange du sie trägst. Am Handy bestätigst du mit dem Fingerabdruck.</string>
+    <string name="rekindle_tab_mac">Mac</string>
+    <string name="rekindle_tab_add">Hinzufügen</string>
+    <string name="rekindle_my_mac">Mein Mac</string>
 </resources>

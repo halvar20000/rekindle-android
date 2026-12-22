@@ -67,6 +67,26 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
         <item name="cornerSize">22dp</item>
     </style>
 
+    <!-- Rekindle: hellorange Markierung hinter dem aktiven Symbol der Leiste unten -->
+    <style name="RekindleNavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/rekindle_primary_container</item>
+    </style>
+
+    <!-- Rekindle: großer fetter Titel oben wie in macOS -->
+    <style name="RekindleToolbarTitle" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">@font/inter_bold</item>
+        <item name="fontFamily">@font/inter_bold</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+
+    <style name="RekindleToolbarSubtitle" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="fontFamily">@font/inter_regular</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
     <!-- Show the overflow menu below the "three dots" button instead of on top of it, like the Compose menus -->
     <style name="KdeConnectOverflowMenuStyle" parent="Widget.Material3.PopupMenu.Overflow">
         <item name="overlapAnchor">false</item>
